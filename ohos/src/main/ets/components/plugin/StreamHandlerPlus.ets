@@ -49,6 +49,9 @@ export abstract class SensorStreamHandler implements StreamHandler {
   }
 
   protected updateSensor(sensorId: number, callback: (response: sensor.Response) => void): void {
+    if (!this._hasListeners) {
+      return;
+    }
     sensor.off(sensorId, callback);
     sensor.on(sensorId, callback, { interval: this.samplingPeriodInNanos });
   }

@@ -1,3 +1,7 @@
+## 0.1.3
+
+* Skip sensor.off/on when updating sampling period before any EventChannel listener is registered.
+
 ## 0.1.2
 
 * Fixed error when cancelling sensors subscription without any listener registered.
